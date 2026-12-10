@@ -22,9 +22,9 @@ Upload artwork from a browser, loop an animation, or display the artwork for the
 
 ## Hardware at a glance
 
-| Raspberry Pi 5 | Adafruit RGB Matrix Bonnet |
-| :---: | :---: |
-| <img src="docs/photos/raspberry-pi-5.png" width="300" alt="Raspberry Pi 5"> | <img src="docs/photos/bonnet-front.png" width="300" alt="Matrix Bonnet with yellow GPIO jumper"> |
+| 64×64 HUB75 LED panel | Raspberry Pi 5 | Adafruit RGB Matrix Bonnet |
+| :---: | :---: | :---: |
+| <img src="docs/photos/64x64-hub75-panel.png" width="300" alt="64×64 HUB75 LED panel with ribbon cable and power harness"> | <img src="docs/photos/raspberry-pi-5.png" width="220" alt="Raspberry Pi 5"> | <img src="docs/photos/bonnet-front.png" width="220" alt="Matrix Bonnet with optional yellow GPIO jumper, unused in the final setup"> |
 
 You also need a microSD card, a HUB75 ribbon cable, the panel power harness, a suitable Pi USB-C supply, and a **regulated 5 V panel supply sized for the panel's current rating**. The likely P2.5 Waveshare panel is specified at 5 V, up to 4 A. Confirm your panel label before purchasing a supply. The actual build uses the four-AA rechargeable pack for the Bonnet/panel and an Anker wall charger for the Pi. A regulated stationary panel supply is a recommended improvement; no regulated panel supply is claimed as installed.
 
