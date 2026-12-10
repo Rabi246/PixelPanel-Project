@@ -20,6 +20,8 @@ The pictures show a yellow GPIO4–GPIO18 wire, but the builder clarified that t
 
 The actual power arrangement is a four-AA rechargeable NiMH holder connected to the Bonnet's panel-power input and an Anker wall charger powering the Pi over USB-C. The Bonnet routes power to the panel through the separate harness. Exact charger output ratings, battery voltage under load, and runtime were not recorded. A regulated stationary supply and a regulated portable supply are recommendations, not parts claimed to have been installed.
 
+The builder later supplied a photograph of the basic red-border, circle, and blue-diagonal screen test. The repository includes a new [runnable reconstruction](display-test.md) of that pattern as a first wiring/software check, while distinguishing the earlier photograph from validation of the new script.
+
 ## 3. Transfer files to the Pi through SSH and USB
 
 A USB drive was identified with `lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS`. It was an exFAT partition already mounted under the normal user's media directory. The project folder was copied to the Pi's home directory and run there, rather than from removable media. [The setup guide](setup.md) replaces the original private mount/account identifiers with reusable commands.

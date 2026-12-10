@@ -98,6 +98,8 @@ id -nG
 .venv/bin/python app.py
 ```
 
+For a first wiring check before the web server, stop the foreground UI with Ctrl+C and follow the [red-border/circle/diagonal diagnostic](display-test.md). Stop that test and restart the UI afterward.
+
 Open `http://<pi-host>:8080` from the same trusted LAN. Use your Pi's actual hostname or IP. The default startup state is blank: select **Demo.gif** and display it. [Continue with the UI guide](pixelpanel.md).
 
 ## Software and programs used

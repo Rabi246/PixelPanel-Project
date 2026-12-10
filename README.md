@@ -8,13 +8,14 @@ Upload artwork from a browser, loop an animation, or display the artwork for the
 
 **Main build:** Raspberry Pi 5 + Adafruit RGB Matrix Bonnet + one 64×64 HUB75 RGB panel. **Start with PixelPanel.** Spotify is an optional second application; only one application should control the display at a time.
 
-[Hardware](docs/hardware.md) · [Photo wiring walkthrough](docs/wiring.md) · [Pi setup](docs/setup.md) · [PixelPanel](docs/pixelpanel.md) · [Spotify](docs/spotify.md) · [Services](docs/services.md) · [Troubleshooting](docs/troubleshooting.md) · [Build history](docs/build-history.md) · [Future improvements](docs/future.md) · [Resources](docs/resources.md)
+[Hardware](docs/hardware.md) · [Photo wiring walkthrough](docs/wiring.md) · [Screen/wiring test](docs/display-test.md) · [Pi setup](docs/setup.md) · [PixelPanel](docs/pixelpanel.md) · [Spotify](docs/spotify.md) · [Services](docs/services.md) · [Troubleshooting](docs/troubleshooting.md) · [Build history](docs/build-history.md) · [Future improvements](docs/future.md) · [Resources](docs/resources.md)
 
 ## What is included?
 
 | Part | Purpose | Location |
 | --- | --- | --- |
 | PixelPanel UI | Browser upload, gallery, GIF playback, brightness, rotation, color order | [Application](apps/pixelpanel/) / [guide](docs/pixelpanel.md) |
+| Screen/wiring diagnostic | Red border, green circle, blue diagonal; terminal or upload test | [Test guide](docs/display-test.md) / [script](apps/pixelpanel/wiring_test.py) |
 | GIF player | Simple command-line playback and RGB test pattern | [Application](apps/gif-player/) |
 | Spotify integration | Upstream installation, headless authorization, local compatibility patch | [Guide](docs/spotify.md) / [configuration](apps/spotify/) |
 | Background services | Keep either app running after SSH closes; select a boot default | [Installer](scripts/install_service.py) / [guide](docs/services.md) |
@@ -42,7 +43,16 @@ bash scripts/setup_pixelpanel.sh
 sudo reboot
 ```
 
-Reconnect after reboot:
+Reconnect after reboot and check the screen/wiring before starting the UI:
+
+```bash
+cd ~/PixelPanel-Project
+apps/pixelpanel/.venv/bin/python apps/pixelpanel/wiring_test.py --brightness 20 --seconds 30
+```
+
+Expect a red border, green circle, and blue diagonal. [Compare the actual test photo and troubleshooting checks →](docs/display-test.md). Stop other panel apps first if this is an existing setup.
+
+Then start the UI:
 
 ```bash
 cd ~/PixelPanel-Project/apps/pixelpanel

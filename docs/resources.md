@@ -12,6 +12,7 @@ Primary sources checked while preparing this repository in December 2026. Driver
 - [Adafruit Pi 5 matrix guide](https://learn.adafruit.com/rgb-matrix-panels-with-raspberry-pi-5): Pi 5-specific workflow, distinct from older Pi tutorials.
 - [Pi 5 setup](https://learn.adafruit.com/rgb-matrix-panels-with-raspberry-pi-5/raspberry-pi-5-setup): compatible OS and PIO permissions.
 - [Pi 5 wiring](https://learn.adafruit.com/rgb-matrix-panels-with-raspberry-pi-5/wiring): physical hookup and power arrangement.
+- [Pi 5 Basic Test](https://learn.adafruit.com/rgb-matrix-panels-with-raspberry-pi-5/basic-test): simple shape/color checks after wiring; published 64×32 geometry differs from this project's 64×64 diagnostic.
 - [Initialization configuration](https://learn.adafruit.com/rgb-matrix-panels-with-raspberry-pi-5/initialization-config): geometry, address lines, and pinout choices.
 - [Multiple panels](https://learn.adafruit.com/rgb-matrix-panels-with-raspberry-pi-5/multiple-matrix-panels): chaining and larger canvases.
 - [Animated GIF example](https://learn.adafruit.com/rgb-matrix-panels-with-raspberry-pi-5/animated-gif): image playback background.

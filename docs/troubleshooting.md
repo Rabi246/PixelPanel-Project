@@ -81,6 +81,8 @@ The recorded diagnostic printed `2.34.2`. Merely reinstalling did not explain wh
 
 ## Wiring and display checks
 
+Use the [photographed geometry/color diagnostic](display-test.md) to isolate basic display output from web uploads and Spotify authorization.
+
 | Symptom | Check first | Why |
 | --- | --- | --- |
 | Blank panel, UI reachable | Choose an item; check driver status, 5 V power, IN connector, service ownership | A blank startup or saved Clear state is valid; browser availability alone does not prove output |

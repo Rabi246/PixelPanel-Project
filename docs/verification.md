@@ -6,6 +6,7 @@
 
 | Result | Evidence and limit |
 | --- | --- |
+| Basic shape/color test photographed | Builder supplied the border/circle/diagonal result photo; the packaged terminal diagnostic is a new reconstruction of that visible pattern |
 | Standalone character animation displayed | Working-panel photo and project discussion; the original GIF is not bundled |
 | PixelPanel worked after reboot | Explicit report after the PIO panic; root cause not conclusively isolated |
 | PixelPanel service started | `active (running)` systemd output after correcting WorkingDirectory; continuous uptime not measured |
@@ -20,13 +21,14 @@ The log records Raspberry Pi OS/Debian Trixie, aarch64, Python 3.13, and driver 
 
 ## Package checks
 
-Packaging result: **13 tests passed**, shell and JavaScript syntax checks passed, local documentation/image links resolved, and photo metadata/privacy checks passed. Generated service directives also passed `systemd-analyze verify` using validation copies with a placeholder executable. This verifies unit syntax, not the real Pi executable or hardware.
+Packaging result: **16 tests passed**, shell and JavaScript syntax checks passed, local documentation/image links resolved, and photo metadata/privacy checks passed. Generated service directives also passed `systemd-analyze verify` using validation copies with a placeholder executable. This verifies unit syntax, not the real Pi executable or hardware.
 
 The packaged source is checked without a physical Pi:
 
 - PixelPanel's six tests cover upload validation, transparency, frame timing, switching, settings/state persistence, rejected requests, and hardware-error reporting.
 - The GIF player's three tests cover frame decoding/transforms, duration accounting, geometry/pinout parameters, and blanking on exit using a fake driver.
 - Four helper tests check systemd paths/conflict ordering, unsafe input rejection, and guarded/idempotent privilege patching.
+- Three diagnostic tests check Ctrl+C blanking, failure reporting with a blanking attempt, and PNG preview generation without opening a hardware driver.
 - Python compilation, shell syntax, JavaScript syntax, local documentation links, image metadata, and privacy exclusions are checked during packaging.
 
 A CI workflow repeats the software tests on pushes and pull requests. It does not claim GPIO output or hardware compatibility. CI itself will first execute after the repository is uploaded to GitHub.
@@ -49,7 +51,7 @@ The tests and mock mode do not emulate electrical behavior. Real driver ownershi
 
 1. Confirm the panel model/revision and 1/32 scan; inspect E-to-8 continuity with all power disconnected.
 2. Confirm the actual power voltages, polarity, current capability, and protected wiring. Record battery voltage under load and charger output ratings.
-3. Start the standalone RGB pattern at low brightness. Check all rows and channel positions. Stop it cleanly.
+3. Run the [border/circle/diagonal wiring test](display-test.md) at low brightness and compare it with the reference photo; follow with the quadrant RGB test. Check rows and channel positions, then stop the test cleanly.
 4. Start PixelPanel, upload a 64×64 PNG and a small animated GIF, change rotation/brightness, and clear. Restart and confirm saved state.
 5. Stop PixelPanel. Authorize Spotify through the tunnel, start playback on the authorized account, and confirm artwork. Pause/resume and observe behavior.
 6. Stop foreground apps. Install both units and switch between them, checking logs and that only one owns the hardware.
@@ -69,3 +71,8 @@ The three GIFs were decoded frame by frame to confirm changing image content and
 ## Illustrated UI documentation
 
 The control walkthrough was checked against the packaged HTML/JavaScript and Python handlers. It distinguishes local preview selection from the Pi's current item, settings application from sending a new item, clearing the selection from clearing the display, BGR behavior, and saved state. The screenshot's decoded pixels were verified unchanged after removing ancillary metadata. No application behavior was changed in this documentation update.
+
+
+## Border/circle/diagonal diagnostic
+
+The builder supplied a photograph of the original basic display test. The added script recreates its visible geometry with the shared 64×64/five-address-line PioMatter backend. Its preview, handled interruption cleanup, and output-error path passed software checks. The reconstructed script has not been run on a physical Pi in this packaging environment; the reference photo establishes the earlier test result rather than a new hardware validation.

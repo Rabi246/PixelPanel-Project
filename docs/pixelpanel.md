@@ -21,6 +21,8 @@ Choosing an image changes only the preview until you send it. The small × clear
 
 ## Run it
 
+For the first hardware check, use the [screen/wiring diagnostic and reference photo](display-test.md) before starting this server.
+
 ```bash
 cd ~/PixelPanel-Project/apps/pixelpanel
 .venv/bin/python app.py

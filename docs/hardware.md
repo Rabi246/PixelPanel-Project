@@ -1,6 +1,6 @@
 # Hardware, wiring, and the two Bonnet modifications
 
-[Back to README](../README.md) · [Step-by-step photo wiring guide](wiring.md)
+[Back to README](../README.md) · [Step-by-step photo wiring guide](wiring.md) · [Test the completed wiring](display-test.md)
 
 ## Bill of materials
 

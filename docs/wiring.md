@@ -110,7 +110,7 @@ The AA arrangement is the observed build, not a regulated 5 V specification. Fou
 
 ## Step 12 — Check software output
 
-Start with the standalone player's low-brightness RGB pattern from [the playback guide](pixelpanel.md#standalone-gif-player-the-original-holo-workflow). Check the whole panel for correct rows, orientation, and red/green/blue channel order. Stop that program before starting PixelPanel or Spotify.
+Start with the [screen/wiring diagnostic](display-test.md), which recreates the photographed red border, green circle, and blue diagonal. It includes a terminal command, expected-result photo, and symptom checks. Use low brightness and stop the test before starting PixelPanel or Spotify. The standalone player's [quadrant RGB test](pixelpanel.md#standalone-gif-player-the-original-holo-workflow) is an additional check.
 
 If the matrix stays blank, first check its separate power source, IN connector, E selection, driver status, and whether another app owns the display. Follow [troubleshooting](troubleshooting.md) rather than moving powered connectors. A blank startup before selecting an image can also be normal.
 
