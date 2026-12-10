@@ -15,7 +15,8 @@
 | Panel product | Builder identified the Waveshare 2.5 mm pitch 64×64 panel from the Amazon listing; shipped revision not recorded |
 | E-to-8 solder selection | Builder explicitly confirmed center-to-8, leaving the 16 side open |
 | GPIO4–GPIO18 bridge | Builder explicitly said it was not used in the final working configuration |
-| Actual power | Four rechargeable AA cells to Bonnet/panel; Anker wall charger to Pi USB-C |
+| Battery adapter polarity work | Builder reported soldering a male barrel pigtail and crossing its wire colors for center-positive output; new photos supplied; later reported a 4.29 V reading, without specified load conditions |
+| Actual power | Four Amazon Basics AA NiMH cells, 1.2 V / 2000 mAh each, to Bonnet/panel; Anker wall charger to Pi USB-C. Reported pack reading 4.29 V; load conditions unspecified |
 
 The log records Raspberry Pi OS/Debian Trixie, aarch64, Python 3.13, and driver source revision `faa35bb36e7bccee78dd8b433216f172d4a1a2d2`. The wheel was named `rgbmatrix-0.0.1+20260125`. A Requests diagnostic printed `2.34.2`. These are historical observations, not a claim that all dependencies are fully locked.
 
@@ -60,7 +61,7 @@ The tests and mock mode do not emulate electrical behavior. Real driver ownershi
 
 ## Remaining facts to capture
 
-Exact shipped PCB/product revision and the reason for P3 markings on the builder-identified Waveshare P2.5 panel, Pi memory size, Anker charger model/output, battery voltage/current/runtime, final installed dependency versions, and Spotify's final source diff remain unrecorded. Optional PWM wiring and four-panel operation have not been validated in this build.
+Exact shipped PCB/product revision and the reason for P3 markings on the builder-identified Waveshare P2.5 panel, Pi memory size, Anker charger model/output, battery voltage under defined load/current/runtime, final installed dependency versions, and Spotify's final source diff remain unrecorded. Optional PWM wiring and four-panel operation have not been validated in this build.
 
 
 ## Demonstration media checks
@@ -76,3 +77,8 @@ The control walkthrough was checked against the packaged HTML/JavaScript and Pyt
 ## Border/circle/diagonal diagnostic
 
 The builder supplied a photograph of the original basic display test. The added script recreates its visible geometry with the shared 64×64/five-address-line PioMatter backend. Its preview, handled interruption cleanup, and output-error path passed software checks. The reconstructed script has not been run on a physical Pi in this packaging environment; the reference photo establishes the earlier test result rather than a new hardware validation.
+
+
+## Battery adapter documentation
+
+The builder supplied solder-joint and meter-check photos and confirmed the crossed-color pigtail connection used to obtain center-positive output. The guide distinguishes contact polarity from cable colors, and polarity from voltage suitability. The builder subsequently reported 4.29 V and confirmed Amazon Basics AA NiMH cells rated 1.2 V / 2000 mAh each. That reading is not inferred from the photo, and whether it was under load was not specified. Loaded voltage/current and battery runtime remain unmeasured in the available record. The public photo copies retain their decoded pixels with ancillary metadata removed.

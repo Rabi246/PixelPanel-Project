@@ -102,11 +102,13 @@ The actual build uses an Anker wall charger. Its exact model and output rating h
 
 ## Step 11 — Energize the Bonnet/panel supply
 
+Before connecting the pictured battery adapter, follow the [soldering and center-positive verification guide](battery-adapter.md). The builder crossed the holder/pigtail wire colors on that adapter; do not generalize that color mapping to another cable. Confirm voltage suitability as well as polarity.
+
 After the Pi USB-C source is connected, connect the panel source to the Bonnet's **5V IN** barrel jack with the correct connector and polarity. The actual photo shows the four-AA rechargeable NiMH holder and DC pigtail. No additional panel power connection to a Pi GPIO power pin is needed.
 
 <img src="photos/wiring-complete-power.png" width="420" alt="Complete bench power arrangement with USB-C cable powering the Pi and AA battery pigtail connected to the Bonnet DC input">
 
-The AA arrangement is the observed build, not a regulated 5 V specification. Four NiMH cells are nominally 4.8 V, with voltage changing by charge and load. A regulated 5 V supply sized for the actual panel is the recommended stationary upgrade. Higher brightness increases load and shortens battery runtime; no battery-runtime measurement has been established.
+The AA arrangement is the observed build, not a regulated 5 V specification. The four Amazon Basics AA NiMH cells are rated 1.2 V / 2000 mAh each and give 4.8 V nominal in series. The builder reported a current reading of 4.29 V, with load conditions unspecified; pack voltage changes with charge and load. A regulated 5 V supply sized for the actual panel is the recommended stationary upgrade. Higher brightness increases load and shortens battery runtime; no battery-runtime measurement has been established.
 
 ## Step 12 — Check software output
 

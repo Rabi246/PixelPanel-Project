@@ -14,12 +14,12 @@
 | 1 | microSD card | Raspberry Pi OS and programs; recorded system had an approximately 32 GB card. |
 | 1 | Pi 5-compatible USB-C power supply and cable | Pi power. The builder uses an Anker wall charger; its exact output rating was not recorded. A supply meeting the Pi 5 power specification is the reproducible choice. |
 | 1 | Regulated 5 V panel power supply (recommended upgrade) | The referenced Waveshare P2.5/P3 specifications list 4 A; higher current capacity at the same correct voltage is acceptable. Confirm the panel specification. |
-| 1 | Suitable DC plug/cable for Bonnet input | Match the Bonnet jack specification, correct center-positive polarity, and wire/current rating. |
+| 1 | Suitable DC plug/cable for Bonnet input | Male barrel pigtail soldered onto the holder; match the Bonnet jack specification, verify center-positive output, and use an adequate wire/current rating. |
 | 1 | Short insulated jumper wire | Shown in an earlier photo, but the builder did not use it in the final configuration; optional only for a matching driver configuration. |
 | As needed | Solder, soldering iron, flux, cutters, multimeter | Configure Address E; check continuity and voltage with power removed when measuring resistance. |
 | Optional | USB flash drive | Used to move project folders onto the Pi. |
 | Recommended | Active cooling, standoffs, nonconductive mounting, enclosure | Keep the Pi ventilated and exposed boards away from loose screws or metal surfaces. |
-| Actual build | Four-AA holder, four rechargeable NiMH cells, DC pigtail, heat-shrink | Confirmed to power the Bonnet/panel; voltage regulation/current capability and runtime not established. |
+| Actual build | Four-AA holder, four Amazon Basics AA NiMH rechargeable cells (1.2 V, 2000 mAh each), DC pigtail, heat-shrink | Powers the Bonnet/panel; 4.8 V nominal series pack, builder-reported current reading 4.29 V. Measurement load conditions, current capability, regulation, and runtime are not established. |
 
 The builder's Amazon listing identifies the Waveshare P2.5 model. Its manufacturer specifications list 160×160 mm, 64×64 pixels, 1/32 scan, and 5 V / up to 4 A. The rear PCB has P3 markings; those are documented as visible board text and do not by themselves override the supplied product identification. Match the scan type and connector pinout as well as pixel count. Different 64×64 panels can use different drivers or address conventions. [Waveshare specifications](https://docs.waveshare.com/RGB-Matrix-Px-64x64).
 
@@ -94,10 +94,12 @@ The photograph records a temporary bench arrangement. Mount boards on insulated 
 
 ## Actual power arrangement and recommended improvements
 
+The holder-to-male-barrel adapter was soldered by the builder. On this specific pigtail, holder red joined pigtail black and holder black joined pigtail red to obtain **center-positive** output. [See the soldered adapter, photos, contact mapping, and DC-voltmeter check](battery-adapter.md). This color exception applies to that pigtail, not the Bonnet-to-panel harness.
+
 | USB-C power arrangement | Four-AA prototype |
 | :---: | :---: |
 | <img src="photos/usb-c-power.png" width="300" alt="USB charger and USB-C cable"> | <img src="photos/battery-prototype.png" width="300" alt="Four rechargeable AA cells in a holder with DC pigtail"> |
 
-Four 1.2 V NiMH cells in series are nominally 4.8 V. Their actual output changes with charge and load; the photograph does not show a regulator. The builder confirmed this holder powers the Bonnet and panel, while the Anker wall charger powers the Pi. This demonstrates the observed build arrangement, not regulated 5 V output or a measured runtime guarantee. Do not substitute four alkaline cells or assume all four-cell packs have the same voltage. A portable version needs measured voltage/current, suitable regulation, wiring, protection, and a runtime test.
+Four Amazon Basics AA NiMH cells, each rated 1.2 V / 2000 mAh, are nominally 4.8 V in series. The builder reported a current pack reading of 4.29 V; whether the panel was connected during that measurement was not stated. Their actual output changes with charge and load; the photograph does not show a regulator. The builder confirmed this holder powers the Bonnet and panel, while the Anker wall charger powers the Pi. This demonstrates the observed build arrangement, not regulated 5 V output or a measured runtime guarantee. Do not substitute four alkaline cells or assume all four-cell packs have the same voltage. A portable version needs measured voltage/current, suitable regulation, wiring, protection, and a runtime test.
 
 A future stationary revision should use regulated panel power; a battery bank or another suitable battery system for the Pi is also planned. A correctly powered, ventilated panel can run continuously, but no fixed safe runtime or battery duration was established in this project. Check temperature, voltage stability, connector heating, and the manufacturer's operating limits.

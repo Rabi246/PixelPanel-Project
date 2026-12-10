@@ -105,3 +105,8 @@ systemctl status pixelpanel-ui.service spotify-matrix.service --no-pager -l
 ```
 
 Before sharing logs, remove credentials, authorization codes/URLs, account names, home paths, hostnames, and network addresses that identify your setup.
+
+
+## Battery adapter has the wrong polarity
+
+The builder had to cross the holder and male-barrel-pigtail colors to obtain center-positive output. Follow the [adapter contact mapping and DC-voltage check](battery-adapter.md). Verify which pigtail lead reaches the center before soldering; do not reverse the panel harness or individual cells to compensate. Crossing wires does not correct an excessive or unstable voltage.
