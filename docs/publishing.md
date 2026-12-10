@@ -4,7 +4,7 @@
 
 This folder is ready to become a GitHub repository; no repository has been created or pushed on your behalf.
 
-Before publishing, read the hardware guide and confirm the remaining factual details: the panel's rear model label, the wall charger's output rating, and any measurements of the battery supply. Those unknowns are clearly labeled in the current documentation. The builder confirmed the E-to-8 solder bridge, the unused GPIO4–GPIO18 modification, the power arrangement, permission to include photos, and the Pi 5-only scope.
+Before publishing, read the hardware guide and confirm the remaining factual details: the panel's exact shipped revision, the wall charger's output rating, and any measurements of the battery supply. The builder identified the panel as the Waveshare P2.5 64×64 Amazon listing; rear-board P3 markings are documented separately. Those unknowns are clearly labeled in the current documentation. The builder confirmed the E-to-8 solder bridge, the unused GPIO4–GPIO18 modification, the power arrangement, permission to include photos, and the Pi 5-only scope.
 
 The repository contains source, a geometric demo, setup helpers, and the approved photos. It excludes filled credentials, token caches, uploads, virtual environments, personal home paths, and network names. Review all files you add later, including image metadata, screenshots, logs, and generated archives. `.gitignore` does not protect a secret that was already committed.
 

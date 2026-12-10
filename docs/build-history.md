@@ -6,7 +6,7 @@ This record covers the Pi 5 work. Earlier microcontroller experiments are intent
 
 ## 1. Move the animation to a 64×64 HUB75 panel
 
-The goal was to display a small looping character animation at a larger, more useful resolution. A Raspberry Pi 5 supplied enough memory and a file-based workflow for animated media, while the RGB Matrix Bonnet provided the HUB75 interface. The likely panel was identified from its seller description as a Waveshare P2.5 64×64 model; the exact rear model/revision remains to be recorded.
+The goal was to display a small looping character animation at a larger, more useful resolution. A Raspberry Pi 5 supplied enough memory and a file-based workflow for animated media, while the RGB Matrix Bonnet provided the HUB75 interface. The builder identified the panel from the Amazon product listing as a Waveshare P2.5 64×64 model. New close-ups also reveal P3-64x64 / P3-HS rear-board markings; these do not by themselves override the retail product identification. See [the identification note](wiring.md#step-8--plug-in-the-panel-power-connector).
 
 The supplied animation was converted into 24 display frames. Its underlying pixel-art grid was recovered rather than blurred, a light surrounding background was removed, and a 48×56 image was centered on 64×64. The resulting GIF loop was 3.36 seconds. A sprite sheet was useful for inspecting frames, but playback used the GIF's frames and timing rather than treating the sheet as a single image.
 

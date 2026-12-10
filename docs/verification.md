@@ -11,6 +11,7 @@
 | PixelPanel service started | `active (running)` systemd output after correcting WorkingDirectory; continuous uptime not measured |
 | Spotify OAuth token saved | Terminal reported `.cache/spotify_token.json`; token itself is excluded |
 | Manual Spotify display worked | Builder's success report after import troubleshooting; exact final source diff not captured |
+| Panel product | Builder identified the Waveshare 2.5 mm pitch 64×64 panel from the Amazon listing; shipped revision not recorded |
 | E-to-8 solder selection | Builder explicitly confirmed center-to-8, leaving the 16 side open |
 | GPIO4–GPIO18 bridge | Builder explicitly said it was not used in the final working configuration |
 | Actual power | Four rechargeable AA cells to Bonnet/panel; Anker wall charger to Pi USB-C |
@@ -19,7 +20,7 @@ The log records Raspberry Pi OS/Debian Trixie, aarch64, Python 3.13, and driver 
 
 ## Package checks
 
-Packaging result: **13 tests passed**, shell and JavaScript syntax checks passed, 79 local documentation/image links resolved, and photo metadata/privacy checks passed. Generated service directives also passed `systemd-analyze verify` using validation copies with a placeholder executable. This verifies unit syntax, not the real Pi executable or hardware.
+Packaging result: **13 tests passed**, shell and JavaScript syntax checks passed, local documentation/image links resolved, and photo metadata/privacy checks passed. Generated service directives also passed `systemd-analyze verify` using validation copies with a placeholder executable. This verifies unit syntax, not the real Pi executable or hardware.
 
 The packaged source is checked without a physical Pi:
 
@@ -57,4 +58,4 @@ The tests and mock mode do not emulate electrical behavior. Real driver ownershi
 
 ## Remaining facts to capture
 
-Exact Waveshare panel label/revision, Pi memory size, Anker charger model/output, battery voltage/current/runtime, final installed dependency versions, and Spotify's final source diff remain unrecorded. Optional PWM wiring and four-panel operation have not been validated in this build.
+Exact shipped PCB/product revision and the reason for P3 markings on the builder-identified Waveshare P2.5 panel, Pi memory size, Anker charger model/output, battery voltage/current/runtime, final installed dependency versions, and Spotify's final source diff remain unrecorded. Optional PWM wiring and four-panel operation have not been validated in this build.

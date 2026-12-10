@@ -1,6 +1,6 @@
 # Hardware, wiring, and the two Bonnet modifications
 
-[Back to README](../README.md)
+[Back to README](../README.md) · [Step-by-step photo wiring guide](wiring.md)
 
 ## Bill of materials
 
@@ -8,12 +8,12 @@
 | --- | --- | --- |
 | 1 | Raspberry Pi 5 | Main computer; photograph confirms Pi 5. Memory size not recorded. |
 | 1 | Adafruit RGB Matrix Bonnet for Raspberry Pi | Standard HUB75 Bonnet, product 3211; photographed front and back. |
-| 1 | 64×64 HUB75 RGB matrix | Reported as Waveshare P2.5, likely RGB-Matrix-P2.5-64x64 / SKU 23708. Verify the rear label; seller title alone does not confirm revision. |
+| 1 | 64×64 HUB75 RGB matrix | Waveshare RGB Full-Color LED Matrix Panel, 2.5 mm pitch, 64×64 pixels, identified by the builder from the Amazon product listing. Manufacturer reference: RGB-Matrix-P2.5-64x64 / SKU 23708; the exact shipped revision is not recorded. See [PCB-marking note](wiring.md#step-8--plug-in-the-panel-power-connector). |
 | 1 | 16-conductor HUB75 ribbon cable | Bonnet output to panel **IN**, supplied with many panels. |
 | 1 | Panel power harness | Red +5 V and black GND; verify connector polarity on the actual board. |
 | 1 | microSD card | Raspberry Pi OS and programs; recorded system had an approximately 32 GB card. |
 | 1 | Pi 5-compatible USB-C power supply and cable | Pi power. The builder uses an Anker wall charger; its exact output rating was not recorded. A supply meeting the Pi 5 power specification is the reproducible choice. |
-| 1 | Regulated 5 V panel power supply (recommended upgrade) | For the likely Waveshare model, plan for its listed 4 A maximum; higher current capacity at the same correct voltage is acceptable. Confirm the panel specification. |
+| 1 | Regulated 5 V panel power supply (recommended upgrade) | The referenced Waveshare P2.5/P3 specifications list 4 A; higher current capacity at the same correct voltage is acceptable. Confirm the panel specification. |
 | 1 | Suitable DC plug/cable for Bonnet input | Match the Bonnet jack specification, correct center-positive polarity, and wire/current rating. |
 | 1 | Short insulated jumper wire | Shown in an earlier photo, but the builder did not use it in the final configuration; optional only for a matching driver configuration. |
 | As needed | Solder, soldering iron, flux, cutters, multimeter | Configure Address E; check continuity and voltage with power removed when measuring resistance. |
@@ -21,7 +21,7 @@
 | Recommended | Active cooling, standoffs, nonconductive mounting, enclosure | Keep the Pi ventilated and exposed boards away from loose screws or metal surfaces. |
 | Actual build | Four-AA holder, four rechargeable NiMH cells, DC pigtail, heat-shrink | Confirmed to power the Bonnet/panel; voltage regulation/current capability and runtime not established. |
 
-The likely Waveshare P2.5 panel has 4,096 pixels on a 160×160 mm board, 1/32 scanning, and a 5 V / up-to-4 A rating. Match the scan type and connector pinout as well as pixel count. Different 64×64 panels can use different drivers or address conventions. [Waveshare specifications](https://docs.waveshare.com/RGB-Matrix-Px-64x64).
+The builder's Amazon listing identifies the Waveshare P2.5 model. Its manufacturer specifications list 160×160 mm, 64×64 pixels, 1/32 scan, and 5 V / up to 4 A. The rear PCB has P3 markings; those are documented as visible board text and do not by themselves override the supplied product identification. Match the scan type and connector pinout as well as pixel count. Different 64×64 panels can use different drivers or address conventions. [Waveshare specifications](https://docs.waveshare.com/RGB-Matrix-Px-64x64).
 
 ## Why the Bonnet was needed
 
@@ -76,6 +76,8 @@ The Bonnet handles this mapping internally. Do not wire these signals individual
 This is the standard Adafruit mapping, not the driver's default “regular” adapter mapping. [Upstream mapping table](https://github.com/hzeller/rpi-rgb-led-matrix/blob/master/wiring.md#alternative-hardware-mappings).
 
 ## Assemble one panel
+
+[Open the numbered photo walkthrough](wiring.md) for close-ups of each connector and power step.
 
 1. Shut down the Pi, unplug USB-C power, and unplug panel power. Make solder changes only while everything is disconnected. Check for unintended solder bridges.
 2. Fit the Bonnet squarely over all 40 GPIO header pins. Avoid an offset of one row or column.
