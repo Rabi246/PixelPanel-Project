@@ -1,0 +1,60 @@
+# Verification and reproducibility record
+
+[README](../README.md)
+
+## Reported by the builder
+
+| Result | Evidence and limit |
+| --- | --- |
+| Standalone character animation displayed | Working-panel photo and project discussion; the original GIF is not bundled |
+| PixelPanel worked after reboot | Explicit report after the PIO panic; root cause not conclusively isolated |
+| PixelPanel service started | `active (running)` systemd output after correcting WorkingDirectory; continuous uptime not measured |
+| Spotify OAuth token saved | Terminal reported `.cache/spotify_token.json`; token itself is excluded |
+| Manual Spotify display worked | Builder's success report after import troubleshooting; exact final source diff not captured |
+| E-to-8 solder selection | Builder explicitly confirmed center-to-8, leaving the 16 side open |
+| GPIO4–GPIO18 bridge | Builder explicitly said it was not used in the final working configuration |
+| Actual power | Four rechargeable AA cells to Bonnet/panel; Anker wall charger to Pi USB-C |
+
+The log records Raspberry Pi OS/Debian Trixie, aarch64, Python 3.13, and driver source revision `faa35bb36e7bccee78dd8b433216f172d4a1a2d2`. The wheel was named `rgbmatrix-0.0.1+20260125`. A Requests diagnostic printed `2.34.2`. These are historical observations, not a claim that all dependencies are fully locked.
+
+## Package checks
+
+Packaging result: **13 tests passed**, shell and JavaScript syntax checks passed, 79 local documentation/image links resolved, and photo metadata/privacy checks passed. Generated service directives also passed `systemd-analyze verify` using validation copies with a placeholder executable. This verifies unit syntax, not the real Pi executable or hardware.
+
+The packaged source is checked without a physical Pi:
+
+- PixelPanel's six tests cover upload validation, transparency, frame timing, switching, settings/state persistence, rejected requests, and hardware-error reporting.
+- The GIF player's three tests cover frame decoding/transforms, duration accounting, geometry/pinout parameters, and blanking on exit using a fake driver.
+- Four helper tests check systemd paths/conflict ordering, unsafe input rejection, and guarded/idempotent privilege patching.
+- Python compilation, shell syntax, JavaScript syntax, local documentation links, image metadata, and privacy exclusions are checked during packaging.
+
+A CI workflow repeats the software tests on pushes and pull requests. It does not claim GPIO output or hardware compatibility. CI itself will first execute after the repository is uploaded to GitHub.
+
+To repeat the tests on a computer:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m unittest discover -s apps/pixelpanel -p 'test_*.py' -v
+.venv/bin/python -m unittest discover -s apps/gif-player -p 'test_*.py' -v
+.venv/bin/python -m unittest discover -s tests -v
+bash -n scripts/setup_pixelpanel.sh
+node --check apps/pixelpanel/static/app.js
+```
+
+The tests and mock mode do not emulate electrical behavior. Real driver ownership, brightness/current, timing quality, supply stability, and thermal behavior require the checks below. A complete automated browser interaction suite is not included.
+
+## On-Pi acceptance checks
+
+1. Confirm the panel model/revision and 1/32 scan; inspect E-to-8 continuity with all power disconnected.
+2. Confirm the actual power voltages, polarity, current capability, and protected wiring. Record battery voltage under load and charger output ratings.
+3. Start the standalone RGB pattern at low brightness. Check all rows and channel positions. Stop it cleanly.
+4. Start PixelPanel, upload a 64×64 PNG and a small animated GIF, change rotation/brightness, and clear. Restart and confirm saved state.
+5. Stop PixelPanel. Authorize Spotify through the tunnel, start playback on the authorized account, and confirm artwork. Pause/resume and observe behavior.
+6. Stop foreground apps. Install both units and switch between them, checking logs and that only one owns the hardware.
+7. Enable only the preferred boot service, reboot, reconnect, and verify the display. Close SSH and confirm it keeps running.
+8. Run a sustained test while checking panel/connector/Pi temperatures and supply stability. No battery-runtime or 24/7 endurance measurement is claimed yet.
+
+## Remaining facts to capture
+
+Exact Waveshare panel label/revision, Pi memory size, Anker charger model/output, battery voltage/current/runtime, final installed dependency versions, and Spotify's final source diff remain unrecorded. Optional PWM wiring and four-panel operation have not been validated in this build.

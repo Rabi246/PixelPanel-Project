@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="panel-token" content="__PANEL_TOKEN__">
+<title>Pixel Panel</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/" aria-label="Pixel Panel home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>pixel<span class="brand-light">panel</span></a><span class="connection" id="connection"><span class="dot"></span><span id="connectionText">Connecting…</span></span></header>
+<main>
+<div class="heading"><div><p class="eyebrow">YOUR LITTLE CANVAS</p><h1>Put your art on display.</h1><p class="subtitle">Pick a pixel masterpiece. Send it to your panel.</p></div><span class="spec">64 × 64 <span>RGB DISPLAY</span></span></div>
+<div id="hardwareError" class="error-banner" role="alert" hidden></div>
+<div class="workspace">
+<section class="left-column" aria-label="Upload and controls">
+<div class="card upload-card"><div class="section-label"><span class="step">01</span><h2>Choose your artwork</h2></div>
+<label class="drop-zone" id="dropZone" for="fileInput" tabindex="0" role="button" aria-label="Choose or drop an image">
+<input id="fileInput" type="file" accept="image/png,image/gif,image/webp,image/jpeg" hidden>
+<svg class="upload-icon" width="42" height="42" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="8" stroke="currentColor" stroke-width="1.5"/><path d="M13 20l7-7 7 7M20 14v14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<strong id="dropTitle">Drop your art here</strong><span>or <u>browse files</u></span><small>PNG, GIF, WebP or JPG · up to 10 MB</small>
+</label>
+<label class="check-row"><input type="checkbox" id="fitInput"><span>Fit other sizes to 64 × 64<small>Keep proportions. Fill the space around it with black.</small></span></label>
+<div class="selected-file" id="selectedFile" hidden><span class="file-mark">↳</span><div><strong id="fileName"></strong><small id="fileInfo"></small></div><button id="removeFile" type="button" class="icon-button" aria-label="Remove selected file">×</button></div>
+<button id="sendButton" type="button" class="button primary" disabled><span id="sendText">Show on panel</span><span aria-hidden="true">↗</span></button>
+<p class="quiet-note">Your artwork stays on the Pi, ready for next time.</p>
+</div>
+<div class="card controls-card"><div class="section-label"><span class="step">02</span><h2>Make it yours</h2></div>
+<label class="range-label" for="brightness">Brightness <output id="brightnessValue">20%</output></label><input type="range" id="brightness" min="0" max="100" value="20"><div class="range-end"><span>Soft glow</span><span>Full brightness</span></div>
+<div class="control-grid"><label>Rotation<select id="rotation"><option value="0">0° · upright</option><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise</option></select></label><label>Color order<select id="colorOrder"><option value="rgb">RGB · standard</option><option value="bgr">BGR · swap red / blue</option></select></label></div>
+<button type="button" id="applyButton" class="button secondary">Apply settings</button>
+</div>
+</section>
+<section class="card preview-card" aria-label="Panel preview"><div class="preview-top"><h2>Panel preview</h2><span class="preview-tag" id="previewTag">NOTHING SELECTED</span></div>
+<div class="display-surround"><div class="screen"><img id="previewImage" alt="Selected pixel artwork" hidden><div class="screen-empty" id="screenEmpty"><span>✦</span><p>A blank canvas.<br>Make it yours.</p></div><div class="pixel-grid" aria-hidden="true"></div></div><div class="screen-ruler"><span>64 PX</span><span>×</span><span>64 PX</span></div></div>
+<div class="preview-caption"><span class="mini-dot"></span><span>Preview uses your brightness and rotation.<br>LED colors may look different in person.</span></div>
+<div class="now-playing"><div><p class="eyebrow">ON YOUR PANEL</p><strong id="nowPlaying">Display is clear</strong></div><button id="clearButton" class="button clear-button" type="button">Clear display</button></div>
+</section>
+</div>
+<section class="gallery-section"><div class="gallery-heading"><div><p class="eyebrow">KEEP THE GOOD ONES</p><h2>Your collection <span id="galleryCount">0</span></h2></div><p>Select a piece, then show it on your panel.</p></div><div id="gallery" class="gallery"></div><p id="galleryEmpty" class="gallery-empty" hidden>Your collection starts with your first upload.</p></section>
+<footer><span>Small canvas. Endless possibilities.</span><span>Raspberry Pi · 64 × 64</span></footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

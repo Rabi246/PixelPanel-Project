@@ -1,0 +1,9 @@
+# Attribution and scope
+
+This repository collects a builder's Raspberry Pi 5 HUB75 project and the PixelPanel application developed during that project. It includes new documentation, a generalized GIF player, a geometric test animation, and installation/compatibility helpers.
+
+The Spotify application is **tnarla/spotify-matrix**: https://github.com/tnarla/spotify-matrix . It is not included in this package. Its output uses Spotify metadata/artwork through the user's own developer application and account. Spotify is not affiliated with this repository.
+
+Display libraries are **Adafruit_Blinka_Raspberry_Pi5_Piomatter** and **hzeller/rpi-rgb-led-matrix**. These are installed separately and retain their upstream licenses. The project is not an official Adafruit, Waveshare, Raspberry Pi, Anker, or Spotify product.
+
+Photos show the actual build and are included with the builder's approval under CC BY 4.0; see LICENSE-PHOTOS.md. Original project code and documentation use the MIT license in LICENSE. They may contain third-party artwork or product marks. The supplied photos have no EXIF metadata in this package; their visible content is retained. The geometric animation is original project demo content. Character animation source files are not redistributed here.
