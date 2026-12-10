@@ -6,6 +6,19 @@
 
 *Actual build demonstration; private browser/account areas are masked.*
 
+## How to use the page
+
+[Open the illustrated control-by-control walkthrough](pixelpanel-ui.md).
+
+![Actual PixelPanel upload, preview, settings, and clear-display interface](screenshots/pixelpanel-ui.png)
+
+1. Drop a file or click **browse files**. Enable **Fit other sizes to 64 × 64** for a differently sized image.
+2. Check the preview and choose brightness, rotation, and color order.
+3. Click **Upload & show on panel** for a new file, or **Show on panel** for a saved item.
+4. Use **Apply settings** to change the current display, and **Clear display** to blank it without deleting the collection.
+
+Choosing an image changes only the preview until you send it. The small × clears the browser selection, not the LEDs. The screenshot's 80% brightness is an example; the application default remains 20%. The walkthrough also explains **Your collection**, status/error messages, and saved state.
+
 ## Run it
 
 ```bash

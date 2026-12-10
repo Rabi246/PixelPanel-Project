@@ -84,6 +84,11 @@ The two apps use different driver libraries. Neither should run while the other 
 
 Upload pixel art or an animated GIF in the browser and display it on the panel. [PixelPanel setup and controls →](docs/pixelpanel.md)
 
+Choose artwork → check the preview → click **Show on panel**. Use **Apply settings** to adjust the current display and **Clear display** to blank it. Selecting a different image alone does not interrupt playback.
+
+[Illustrated page walkthrough: every control explained →](docs/pixelpanel-ui.md)
+
+
 ## Spotify demo
 
 ![Spotify on the computer with spinning album artwork on the physical LED panel](docs/demos/spotify-demo.gif)

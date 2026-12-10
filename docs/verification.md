@@ -64,3 +64,8 @@ Exact shipped PCB/product revision and the reason for P3 markings on the builder
 ## Demonstration media checks
 
 The three GIFs were decoded frame by frame to confirm changing image content and continuous looping. The README close-up contains 40 frames totaling exactly 4.00 seconds. The PixelPanel and Spotify recordings retain their full action, with duration rounded by frame-rate/GIF timing. Each file is below 5 MiB. Output previews were visually checked for correct placement of screen masks, and source MP4 files were excluded from the repository. These recording checks do not change the original hardware/software acceptance limits above.
+
+
+## Illustrated UI documentation
+
+The control walkthrough was checked against the packaged HTML/JavaScript and Python handlers. It distinguishes local preview selection from the Pi's current item, settings application from sending a new item, clearing the selection from clearing the display, BGR behavior, and saved state. The screenshot's decoded pixels were verified unchanged after removing ancillary metadata. No application behavior was changed in this documentation update.
