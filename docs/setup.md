@@ -118,6 +118,7 @@ Open `http://<pi-host>:8080` from the same trusted LAN. Use your Pi's actual hos
 | `rgbmatrix` Python bindings / `rpi-rgb-led-matrix` | Spotify matrix driver; distinct from PioMatter |
 | C/C++ toolchain, CMake, Cython, Python headers | Building Spotify's driver bindings |
 | Python `unittest`; FastAPI TestClient / HTTPX | Hardware-independent verification |
+| FFmpeg, ffprobe | Convert the supplied demonstration videos into optimized, sanitized GIFs for the README/guides; not required to run the display apps |
 | GitHub Markdown and Mermaid | Repository documentation and diagrams |
 
 This list identifies the project stack; it does not claim the same dependency versions were installed at every stage. See [verification](verification.md) for recorded versions and limitations.

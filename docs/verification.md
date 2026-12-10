@@ -59,3 +59,8 @@ The tests and mock mode do not emulate electrical behavior. Real driver ownershi
 ## Remaining facts to capture
 
 Exact shipped PCB/product revision and the reason for P3 markings on the builder-identified Waveshare P2.5 panel, Pi memory size, Anker charger model/output, battery voltage/current/runtime, final installed dependency versions, and Spotify's final source diff remain unrecorded. Optional PWM wiring and four-panel operation have not been validated in this build.
+
+
+## Demonstration media checks
+
+The three GIFs were decoded frame by frame to confirm changing image content and continuous looping. The README close-up contains 40 frames totaling exactly 4.00 seconds. The PixelPanel and Spotify recordings retain their full action, with duration rounded by frame-rate/GIF timing. Each file is below 5 MiB. Output previews were visually checked for correct placement of screen masks, and source MP4 files were excluded from the repository. These recording checks do not change the original hardware/software acceptance limits above.

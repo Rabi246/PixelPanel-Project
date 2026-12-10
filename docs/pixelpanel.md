@@ -2,6 +2,10 @@
 
 [README](../README.md) · [Setup](setup.md) · [Services](services.md)
 
+![PixelPanel browser controls beside the working LED panel](demos/pixelpanel-demo.gif)
+
+*Actual build demonstration; private browser/account areas are masked.*
+
 ## Run it
 
 ```bash

@@ -44,6 +44,6 @@ The build conversation supplied the installation logs, error messages, successfu
 
 ## Media and code permissions
 
-Hardware photos were supplied by the builder and approved for inclusion and reuse with credit under [CC BY 4.0](../LICENSE-PHOTOS.md). Original project code and documentation are [MIT licensed](../LICENSE). The working-panel photo contains third-party character artwork; no claim is made to ownership of that underlying artwork. The original GIFs, videos, and character sprite sheets are not bundled. The geometric demo was made for this repository.
+Hardware photos were supplied by the builder and approved for inclusion and reuse with credit under [CC BY 4.0](../LICENSE-PHOTOS.md). Original project code and documentation are [MIT licensed](../LICENSE). The working-panel photo contains third-party character artwork; no claim is made to ownership of that underlying artwork. The source character GIFs, original MP4 recordings, and character sprite sheets are not bundled. Converted demonstration GIFs record the physical panel/computer; their private screen areas are masked and metadata/audio removed. The geometric demo was made for this repository.
 
 Each external project retains its own license and attribution. A public GitHub repository does not automatically provide permission to redistribute its source. In particular, review Spotify application's upstream license status before copying it into a public fork; this package links to it and has users clone it separately.

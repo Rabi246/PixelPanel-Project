@@ -2,6 +2,10 @@
 
 [README](../README.md) · [Hardware](hardware.md) · [Troubleshooting](troubleshooting.md)
 
+![Spotify computer playback beside the spinning album-art matrix display](demos/spotify-demo.gif)
+
+*Actual build demonstration; private browser/account areas are masked.*
+
 This branch uses [tnarla/spotify-matrix](https://github.com/tnarla/spotify-matrix). The application polls currently playing metadata and renders album artwork as a record-style animation. It is a display client; playback may be on a phone or computer. It does not make the Pi an audio speaker or a Spotify Connect player.
 
 The upstream source is not bundled here. This guide clones it into a separate folder, installs its own virtual environment, and applies one local compatibility adjustment. Review the upstream terms before redistributing a modified copy. The wrapper and documentation do not grant a license to upstream code.

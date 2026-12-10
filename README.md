@@ -2,7 +2,7 @@
 
 ### A Raspberry Pi 5 display for pixel art, animated GIFs, and Spotify album artwork
 
-![Working 64×64 LED matrix displaying pixel art](docs/photos/panel-running.png)
+![Four-second close-up of the working 64×64 LED panel](docs/demos/panel-closeup.gif)
 
 Upload artwork from a browser, loop an animation, or display the artwork for the song currently playing on Spotify. This repository brings together the build notes, application source, setup scripts, and troubleshooting from this Raspberry Pi 5 matrix project.
 
@@ -77,6 +77,20 @@ flowchart TD
 ```
 
 The two apps use different driver libraries. Neither should run while the other owns the panel. The matrix is continuously refreshed by its active driver; the Bonnet is an interface board rather than an independent graphics computer.
+
+## PixelPanel demo
+
+![PixelPanel browser UI and the physical LED panel playing the uploaded animation](docs/demos/pixelpanel-demo.gif)
+
+Upload pixel art or an animated GIF in the browser and display it on the panel. [PixelPanel setup and controls →](docs/pixelpanel.md)
+
+## Spotify demo
+
+![Spotify on the computer with spinning album artwork on the physical LED panel](docs/demos/spotify-demo.gif)
+
+The panel displays album artwork for the account's current track while music plays on another device. [Spotify setup and authorization →](docs/spotify.md)
+
+These are recordings of the actual build. Browser/address and account areas are masked in the computer views. They are demonstrations, not 64×64 files to upload to the panel. See [demo media notes](docs/demos/README.md).
 
 ## Build status and reproducibility
 
